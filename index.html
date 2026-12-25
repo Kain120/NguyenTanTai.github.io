@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyen Tan Tai | HR Data &amp; C&amp;B Portfolio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81'
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.5s ease-out forwards',
+            'slide-up': 'slideUp 0.6s ease-out forwards'
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' }
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(16px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Subtle grid background for SaaS feel */
+    .bg-grid-light {
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .bg-grid-light {
+      background-image: radial-gradient(#334155 1px, transparent 1px);
+    }
+
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+
+    /* Print styling for "Download / Print CV Summary" */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11px !important;
+      }
+      .print-break-inside {
+        break-inside: avoid;
+      }
+      section {
+        padding-top: 16px !important;
+        padding-bottom: 16px !important;
+      }
+      .shadow-lg, .shadow-md, .shadow-sm {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
+
+  <!-- Toast Notification (replaces alert()) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl border border-slate-700 dark:bg-indigo-600 dark:border-indigo-500 transition-all duration-300">
+    <svg class="h-4 w-4 text-emerald-400 dark:text-white shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="no-print sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/80">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Brand / Monogram -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm group-hover:bg-indigo-700 transition-colors">
+          NT
+        </div>
+        <div class="hidden sm:block">
+          <div class="text-sm font-bold tracking-tight text-slate-900 dark:text-white">Nguyen Tan Tai</div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">HR Data &amp; C&amp;B Analytics</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#metrics" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Impact</a>
+        <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Skills</a>
+        <a href="#timeline" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Experience</a>
+        <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions: Dark Mode Toggle & Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
+          class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white transition-colors">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button onclick="window.print()" type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 transition-colors">
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          Print CV
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
+          class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 md:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden dark:border-slate-800 dark:bg-slate-950">
+      <div class="flex flex-col space-y-2 text-sm font-medium text-slate-700 dark:text-slate-300">
+        <a href="#metrics" class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 mobile-link">Impact Metrics</a>
+        <a href="#projects" class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 mobile-link">Featured Projects</a>
+        <a href="#skills" class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 mobile-link">Technical Skills</a>
+        <a href="#timeline" class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 mobile-link">Experience &amp; Education</a>
+        <a href="#contact" class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 mobile-link">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="bg-grid-light absolute inset-0 opacity-40 dark:opacity-30"></div>
+      <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <div class="max-w-3xl animate-slide-up">
+          <!-- Status Badge -->
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-600 dark:bg-indigo-400"></span>
+            </span>
+            Aspiring HR Data Analyst (2028) &bull; Tessellation Vietnam
+          </div>
+
+          <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
+            Nguyen Tan Tai
+          </h1>
+          <h2 class="mt-3 text-xl font-bold text-indigo-600 sm:text-2xl dark:text-indigo-400">
+            HR Data &amp; C&amp;B / Time &amp; Attendance (T&amp;A) Specialist
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+            Building automated HR workflows, compliance dashboards, and offline analytics tools across multi-factory operations (<span class="font-semibold text-slate-900 dark:text-white">TGV &amp; TDV</span>). Transforming complex attendance, overtime (<span class="font-semibold text-slate-900 dark:text-white">eOT</span>), and workforce records into actionable insights using Excel VBA, Power Query, Power BI, SQL, and Python.
+          </p>
+
+          <!-- Contact Chips -->
+          <div class="mt-7 flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-medium">
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+              <svg class="h-4 w-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Thu Duc City, Ho Chi Minh City
+            </span>
+
+            <button onclick="copyText('nguyentantai8348@gmail.com', 'Email copied to clipboard!')" type="button"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-slate-700 shadow-sm hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-500/50 dark:hover:text-indigo-400 transition-colors">
+              <svg class="h-4 w-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              nguyentantai8348@gmail.com
+            </button>
+
+            <button onclick="copyText('0365703242', 'Phone number copied to clipboard!')" type="button"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-slate-700 shadow-sm hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-500/50 dark:hover:text-indigo-400 transition-colors">
+              <svg class="h-4 w-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              0365703242
+            </button>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="no-print mt-8 flex flex-wrap gap-3">
+            <a href="#projects"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-all">
+              View Featured Projects
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <button onclick="window.print()" type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 transition-all">
+              <svg class="h-4 w-4 text-slate-500 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Download / Print CV Summary
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KEY IMPACT METRICS STRIP -->
+    <section id="metrics" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- KPI 1 -->
+        <div class="print-break-inside rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/40 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Scope</span>
+            <span class="rounded-lg bg-indigo-50 p-2 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3 text-3xl font-extrabold text-slate-900 dark:text-white">2 Plants</div>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">Multi-factory T&amp;A &amp; C&amp;B compliance managed (TGV &amp; TDV)</p>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="print-break-inside rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/40 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Automation</span>
+            <span class="rounded-lg bg-emerald-50 p-2 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3 text-3xl font-extrabold text-slate-900 dark:text-white">39 Depts</div>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">Automated canteen meal-tracking pipeline via Forms &amp; Power Query</p>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="print-break-inside rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/40 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Data Accuracy</span>
+            <span class="rounded-lg bg-amber-50 p-2 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3 text-3xl font-extrabold text-slate-900 dark:text-white">-35%</div>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">Error reduction via warehouse data control process at CJ Gemadept</p>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="print-break-inside rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/40 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Turnaround</span>
+            <span class="rounded-lg bg-sky-50 p-2 text-sky-600 dark:bg-sky-500/10 dark:text-sky-400">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3 text-3xl font-extrabold text-slate-900 dark:text-white">20% Faster</div>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">Reduced customer request handling time across WMS/OMS/Infor</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED PROJECTS & AUTOMATION SHOWCASE -->
+    <section id="projects" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Portfolio Showcase</span>
+          <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">Featured Projects &amp; Automation</h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Real-world HR compliance tools, VBA/Power BI Kaizen solutions, and data analytics projects.</p>
+        </div>
+
+        <!-- Interactive Filter Tabs -->
+        <div class="no-print flex flex-wrap gap-2" id="project-filters">
+          <button data-filter="all" class="filter-btn active rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all">All (6)</button>
+          <button data-filter="hr-automation" class="filter-btn rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 transition-all">HR Automation</button>
+          <button data-filter="bi-analytics" class="filter-btn rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 transition-all">Power BI &amp; Analytics</button>
+          <button data-filter="data-projects" class="filter-btn rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 transition-all">Data Projects</button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2" id="projects-grid">
+
+        <!-- Project 1: Offline Attendance & OT Analyzer (Featured Full Width on Desktop) -->
+        <article data-category="hr-automation" class="project-card print-break-inside lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/40 transition-all">
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-7">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">Featured Tool</span>
+                <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400">HR Automation</span>
+                <span class="font-mono text-[11px] text-slate-400">attendance_offline.html</span>
+              </div>
+              <h3 class="mt-3 text-xl font-bold text-slate-900 dark:text-white">Offline Attendance &amp; OT Analyzer</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                Engineered a zero-install, offline-first HTML/JavaScript utility to audit factory timekeeping spreadsheets without sending sensitive employee data to external servers. Automatically flags abnormal punches, missing shifts, statutory <span class="font-semibold text-slate-900 dark:text-white">eOT</span> cap breaches, &gt;6 consecutive workdays, 12-hour inter-shift rest violations, and leave/compensatory errors.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">HTML5 / JS</span>
+                <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">Compliance Rules</span>
+                <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">Gaia HRIS Exports</span>
+                <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">eOT Auditing</span>
+              </div>
+            </div>
+
+            <!-- Interactive Mini Dashboard Preview Card -->
+            <div class="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-950/70">
+              <div class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-800">
+                <div class="flex items-center gap-1.5">
+                  <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-2 font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-300">eOT Audit Preview (Sample)</span>
+                </div>
+                <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">OFFLINE</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 mb-3">
+                <div class="rounded-lg bg-white p-2 border border-slate-200 dark:bg-slate-900 dark:border-slate-800">
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400">Checked</div>
+                  <div class="text-sm font-bold text-slate-900 dark:text-white">TGV/TDV</div>
+                </div>
+                <div class="rounded-lg bg-white p-2 border border-slate-200 dark:bg-slate-900 dark:border-slate-800">
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400">eOT Flags</div>
+                  <div class="text-sm font-bold text-rose-600 dark:text-rose-400">4 Cases</div>
+                </div>
+                <div class="rounded-lg bg-white p-2 border border-slate-200 dark:bg-slate-900 dark:border-slate-800">
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400">Period</div>
+                  <div class="text-sm font-bold text-indigo-600 dark:text-indigo-400">T1–T10/26</div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 text-[11px]">
+                <div class="flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 border border-slate-200 dark:bg-slate-900 dark:border-slate-800">
+                  <span class="font-medium text-slate-700 dark:text-slate-300">12-Hour Rest Gap Check</span>
+                  <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">Flagged</span>
+                </div>
+                <div class="flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 border border-slate-200 dark:bg-slate-900 dark:border-slate-800">
+                  <span class="font-medium text-slate-700 dark:text-slate-300">Weekly Cap (&gt;12h/week)</span>
+                  <span class="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-semibold text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">+1h to +2h</span>
+                </div>
+                <div class="flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 border border-slate-200 dark:bg-slate-900 dark:border-slate-800">
+                  <span class="font-medium text-slate-700 dark:text-slate-300">Monthly Cap (&gt;40h/month)</span>
+                  <span class="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">41 hrs/Month</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: C&B Kaizen: VBA & Power BI -->
+        <article data-category="bi-analytics" class="project-card print-break-inside rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/40 transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">Power BI &amp; Analytics</span>
+            <span class="text-xs font-medium text-slate-400">Oct 2026</span>
+          </div>
+          <h3 class="mt-3 text-lg font-bold text-slate-900 dark:text-white">C&amp;B Kaizen: VBA Automation &amp; Power BI Visual Management</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Combined Excel VBA macros (<span class="font-mono text-xs text-indigo-600 dark:text-indigo-400">Xuat_Quyet_Dinh_Word</span> automated Word template exporting) with interactive Power BI dashboards featuring DAX measures for headcount, 300h/year statutory OT caps, and compliance forecasting.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">Excel VBA</span>
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">Power BI (DAX)</span>
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">Word Automation</span>
+          </div>
+        </article>
+
+        <!-- Project 3: Automated Canteen Meal-Tracking Pipeline -->
+        <article data-category="hr-automation" class="project-card print-break-inside rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/40 transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">HR Automation</span>
+            <span class="text-xs font-medium text-slate-400">Jun 2026</span>
+          </div>
+          <h3 class="mt-3 text-lg font-bold text-slate-900 dark:text-white">Automated Canteen Meal-Tracking Pipeline</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Built an end-to-end automated tracking workflow connecting <span class="font-semibold text-slate-900 dark:text-white">Google Forms, Google Sheets, and Excel Power Query</span> (<span class="font-mono text-xs text-indigo-600 dark:text-indigo-400">SUMIFS</span>) across <span class="font-semibold text-slate-900 dark:text-white">39 factory departments</span>, eliminating manual reconciliation bottlenecks.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">Google Forms</span>
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">Google Sheets</span>
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">Power Query</span>
+          </div>
+        </article>
+
+        <!-- Project 4: QR Grievance Channel Video & Internal Training -->
+        <article data-category="hr-automation" class="project-card print-break-inside rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/40 transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full bg-purple-50 px-2.5 py-0.5 text-[11px] font-semibold text-purple-700 dark:bg-purple-500/15 dark:text-purple-300">HR Operations</span>
+            <span class="text-xs font-medium text-slate-400">Jul–Sep 2026</span>
+          </div>
+          <h3 class="mt-3 text-lg font-bold text-slate-900 dark:text-white">QR Grievance Channel Video &amp; Internal Training</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Produced a 3D animated instructional video and script introducing the company's QR-code grievance channel; delivered internal training sessions on grievance resolution and anti-retaliation procedures for factory staff.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">3D Video Script</span>
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">Employee Relations</span>
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">Internal Training</span>
+          </div>
+        </article>
+
+        <!-- Project 5: Customer Shopping Trends (RFM Analysis) -->
+        <article data-category="data-projects" class="project-card print-break-inside rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/40 transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">Data Projects</span>
+            <span class="text-xs font-medium text-slate-400">Sep–Dec 2024</span>
+          </div>
+          <h3 class="mt-3 text-lg font-bold text-slate-900 dark:text-white">Customer Shopping Trends (RFM Analysis)</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Led team project processing &amp; segmenting customer behavior with Python (Pandas, NumPy) and Excel. Identified the <span class="font-semibold text-slate-900 dark:text-white">top 20% customers driving &gt;60% of revenue</span>, guiding targeted campaigns with a <span class="font-semibold text-emerald-600 dark:text-emerald-400">15% repeat purchase lift</span>.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">Python</span>
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">Pandas / NumPy</span>
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">RFM Model</span>
+          </div>
+        </article>
+
+        <!-- Project 6: Purchasing Behavior by Age Group -->
+        <article data-category="bi-analytics data-projects" class="project-card print-break-inside rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/40 transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">Data Projects &amp; BI</span>
+            <span class="text-xs font-medium text-slate-400">Oct–Dec 2023</span>
+          </div>
+          <h3 class="mt-3 text-lg font-bold text-slate-900 dark:text-white">Purchasing Behavior by Age Group</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Integrated Excel Power Pivot, SQL, Power BI, Tableau, and Python to visualize demographic purchase patterns across age segments. Improved age-targeted marketing campaign proposal accuracy by <span class="font-semibold text-emerald-600 dark:text-emerald-400">20%</span>.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">Power Pivot</span>
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">SQL</span>
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">Tableau &amp; Power BI</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE TECHNICAL & HRIS SKILLS MATRIX -->
+    <section id="skills" class="border-y border-slate-200/80 bg-white py-14 dark:border-slate-800/80 dark:bg-slate-900/50">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Capabilities</span>
+          <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">Technical &amp; HRIS Skills Matrix</h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Blending hands-on HR operations systems with modern data automation and visualization stacks.</p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <!-- Group 1: Data Processing & Automation -->
+          <div class="print-break-inside rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
+            <div class="mb-4 flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Data Processing &amp; Automation</h3>
+            </div>
+            <div class="space-y-3 text-sm">
+              <div>
+                <div class="flex justify-between font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <span>Excel (LET, XLOOKUP, SUMIFS, SUMPRODUCT, Power Query, Power Pivot, VBA)</span>
+                  <span class="text-indigo-600 dark:text-indigo-400">95%</span>
+                </div>
+                <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800">
+                  <div class="h-2 rounded-full bg-indigo-600 dark:bg-indigo-500" style="width: 95%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <span>Google Sheets &amp; Forms Automation</span>
+                  <span class="text-indigo-600 dark:text-indigo-400">90%</span>
+                </div>
+                <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800">
+                  <div class="h-2 rounded-full bg-indigo-600 dark:bg-indigo-500" style="width: 90%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <span>Offline HTML / JavaScript Tooling</span>
+                  <span class="text-indigo-600 dark:text-indigo-400">85%</span>
+                </div>
+                <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800">
+                  <div class="h-2 rounded-full bg-indigo-600 dark:bg-indigo-500" style="width: 85%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 2: Data Analysis & Visualization -->
+          <div class="print-break-inside rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
+            <div class="mb-4 flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Data Analysis &amp; Visualization</h3>
+            </div>
+            <div class="space-y-3 text-sm">
+              <div>
+                <div class="flex justify-between font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <span>Power BI (DAX Measures &amp; Dashboards)</span>
+                  <span class="text-sky-600 dark:text-sky-400">88%</span>
+                </div>
+                <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800">
+                  <div class="h-2 rounded-full bg-sky-500" style="width: 88%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <span>SQL (SQL Server)</span>
+                  <span class="text-sky-600 dark:text-sky-400">82%</span>
+                </div>
+                <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800">
+                  <div class="h-2 rounded-full bg-sky-500" style="width: 82%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <span>Python (Pandas, NumPy) &amp; Tableau</span>
+                  <span class="text-sky-600 dark:text-sky-400">78%</span>
+                </div>
+                <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800">
+                  <div class="h-2 rounded-full bg-sky-500" style="width: 78%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 3: HRIS & Enterprise Systems -->
+          <div class="print-break-inside rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
+            <div class="mb-4 flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">HRIS &amp; Enterprise Systems</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-xl border border-emerald-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 dark:border-emerald-500/30 dark:bg-slate-950 dark:text-slate-200">Gaia HRIS</span>
+              <span class="rounded-xl border border-emerald-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 dark:border-emerald-500/30 dark:bg-slate-950 dark:text-slate-200">iGEI</span>
+              <span class="rounded-xl border border-emerald-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 dark:border-emerald-500/30 dark:bg-slate-950 dark:text-slate-200">Esker</span>
+              <span class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">WMS</span>
+              <span class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">OMS</span>
+              <span class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">Infor</span>
+            </div>
+          </div>
+
+          <!-- Group 4: Soft Skills & Languages -->
+          <div class="print-break-inside rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
+            <div class="mb-4 flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Soft Skills &amp; Languages</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300">Compliance Auditing</span>
+              <span class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300">Cross-Functional Collaboration</span>
+              <span class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300">Internal Training Delivery</span>
+              <span class="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">English (Professional)</span>
+              <span class="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">Chinese (Basic)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CAREER TIMELINE (Work Experience & Education) -->
+    <section id="timeline" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Journey</span>
+        <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">Career Timeline &amp; Education</h2>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Progression from Data Processing &amp; Logistics Control to multi-factory HR C&amp;B Operations &amp; Automation.</p>
+      </div>
+
+      <div class="mt-10 relative border-l-2 border-slate-200 pl-6 sm:pl-8 dark:border-slate-800 space-y-10">
+
+        <!-- Item 1: Tessellation Vietnam -->
+        <div class="relative print-break-inside">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-indigo-600 ring-4 ring-indigo-100 dark:border-slate-950 dark:ring-indigo-500/20"></span>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">06/2026 – Present</span>
+            <span class="text-slate-500 dark:text-slate-400">Binh Duong, Vietnam</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-slate-900 dark:text-white">Assistant Supervisor – Human Resources (C&amp;B / Time &amp; Attendance)</h3>
+          <div class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">Tessellation Vietnam (TGV &amp; TDV Plants)</div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+            <li>Managed daily/monthly T&amp;A verification, shift scheduling, leave quota reconciliations, and statutory OT audits (<span class="font-medium text-slate-900 dark:text-white">eOT</span>, 12-hour gaps) in Gaia HRIS &amp; iGEI.</li>
+            <li>Built internal automation tools including <span class="font-mono text-xs">attendance_offline.html</span>, VBA Word-exporting macros, Power BI dashboards, and the 39-department canteen meal pipeline.</li>
+            <li>Delivered QR grievance channel 3D video &amp; internal training; coordinated employee transfers, maternity shifts (SWH/CSWH), and Esker vendor invoices.</li>
+          </ul>
+        </div>
+
+        <!-- Item 2: CJ Gemadept Logistics -->
+        <div class="relative print-break-inside">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-slate-400 dark:border-slate-950 dark:bg-slate-600"></span>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-700 dark:bg-slate-800 dark:text-slate-300">01/2025 – 07/2025</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-slate-900 dark:text-white">Data Controller</h3>
+          <div class="text-sm font-semibold text-slate-600 dark:text-slate-400">CJ Gemadept Logistics</div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+            <li>Controlled and reconciled warehouse data across WMS, OMS, and Infor with 100% stock in/out accuracy.</li>
+            <li>Proposed data entry/control improvements that reduced data errors by <span class="font-semibold text-emerald-600 dark:text-emerald-400">35%</span> and cut customer request handling time by <span class="font-semibold text-emerald-600 dark:text-emerald-400">20%</span>.</li>
+          </ul>
+        </div>
+
+        <!-- Item 3: SPS Germany -->
+        <div class="relative print-break-inside">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-slate-400 dark:border-slate-950 dark:bg-slate-600"></span>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-700 dark:bg-slate-800 dark:text-slate-300">08/2024 – 10/2024</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-slate-900 dark:text-white">Intern – Data Analyst</h3>
+          <div class="text-sm font-semibold text-slate-600 dark:text-slate-400">SPS Germany</div>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+            Supported daily operational reporting, collaborated on group analytics presentations, and applied structured data processing concepts in an enterprise environment.
+          </p>
+        </div>
+
+        <!-- Item 4: FPT Polytechnic College -->
+        <div class="relative print-break-inside">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-emerald-500 ring-4 ring-emerald-100 dark:border-slate-950 dark:ring-emerald-500/20"></span>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">08/2022 – 05/2026</span>
+            <span class="text-slate-500 dark:text-slate-400">Education</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-slate-900 dark:text-white">Diploma in Data Processing</h3>
+          <div class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">FPT Polytechnic College</div>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+            Graduated with <span class="font-semibold text-slate-900 dark:text-white">Distinction (GPA: 3.62 / 4.0)</span>. Core focus on Excel, SQL, Power BI, Python, and applied data analytics. Recipient of the <span class="font-semibold text-slate-900 dark:text-white">Academic Excellence Award</span> (Semester 1 – 2022).
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. CONTACT FOOTER -->
+    <footer id="contact" class="border-t border-slate-200 bg-white py-14 dark:border-slate-800 dark:bg-slate-900/60">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-10 dark:border-slate-800 dark:bg-slate-950">
+          <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div class="max-w-xl">
+              <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Let's Connect</span>
+              <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl dark:text-white">Open to HR Data &amp; Analytics Collaborations</h2>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                Interested in HR process automation, C&amp;B compliance tooling, or junior HR Data Analyst opportunities. Feel free to reach out directly via email or phone.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3 sm:flex-row lg:flex-col shrink-0">
+              <button onclick="copyText('nguyentantai8348@gmail.com', 'Email address copied!')" type="button"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition-colors">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                Copy Email: nguyentantai8348@gmail.com
+              </button>
+              <a href="tel:0365703242"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors">
+                <svg class="h-4 w-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                0365703242
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-col gap-2 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:text-slate-400">
+            <div>Linh Chieu Ward, Thu Duc City, Ho Chi Minh City, Vietnam</div>
+            <div>&copy; 2026 Nguyen Tan Tai &bull; Built for performance &amp; print-ready CV summaries.</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Dark / Light Mode Toggle
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
+    const htmlEl = document.documentElement;
+
+    function updateThemeIcons() {
+      if (htmlEl.classList.contains('dark')) {
+        iconSun.classList.remove('hidden');
+        iconMoon.classList.add('hidden');
+      } else {
+        iconSun.classList.add('hidden');
+        iconMoon.classList.remove('hidden');
+      }
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('portfolio-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      updateThemeIcons();
+    });
+
+    // Respect saved preference on load (defaults to crisp light mode)
+    if (localStorage.getItem('portfolio-theme') === 'dark') {
+      htmlEl.classList.add('dark');
+    }
+    updateThemeIcons();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Interactive Project Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        // Update active button styles
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-indigo-600', 'text-white', 'active');
+          b.classList.add('border', 'border-slate-200', 'bg-white', 'text-slate-700', 'dark:border-slate-700', 'dark:bg-slate-900', 'dark:text-slate-300');
+        });
+        btn.classList.add('bg-indigo-600', 'text-white', 'active');
+        btn.classList.remove('border', 'border-slate-200', 'bg-white', 'text-slate-700', 'dark:border-slate-700', 'dark:bg-slate-900', 'dark:text-slate-300');
+
+        // Show/hide cards
+        projectCards.forEach(card => {
+          const categories = card.getAttribute('data-category').split(' ');
+          if (filter === 'all' || categories.includes(filter)) {
+            card.classList.remove('hidden');
+            card.classList.add('animate-fade-in');
+          } else {
+            card.classList.add('hidden');
+            card.classList.remove('animate-fade-in');
+          }
+        });
+      });
+    });
+
+    // Copy to Clipboard with Toast Feedback
+    let toastTimer;
+    function copyText(text, message) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message || 'Copied to clipboard!');
+      } catch (err) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+  </script>
+</body>
+</html>
